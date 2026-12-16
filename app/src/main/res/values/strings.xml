@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetMeter: Data usage history</string>
+    <string name="app_short_name">NetMeter</string>
+    <string name="tagline">Know every byte. Track every app.</string>
+
+    <!-- Record labels -->
+    <string name="label_android_os">Android OS</string>
+    <string name="label_removed_apps">Removed apps</string>
+    <string name="label_tethering">Hotspot &amp; tethering</string>
+    <string name="label_unknown_uid">Unidentified app (UID %1$d)</string>
+    <string name="label_isolated_process">Isolated process (UID %1$d)</string>
+    <string name="label_sdk_runtime">%1$s · SDK Runtime</string>
+    <plurals name="label_shared_uid">
+        <item quantity="one">%1$s and %2$d other app</item>
+        <item quantity="other">%1$s and %2$d other apps</item>
+    </plurals>
+
+    <!-- Tabs -->
+    <string name="tab_all">ALL</string>
+    <string name="tab_mobile">MOBILE DATA</string>
+    <string name="tab_wifi">WI-FI</string>
+    <string name="network_all">All networks</string>
+    <string name="network_mobile">Mobile data</string>
+    <string name="network_wifi">Wi-Fi</string>
+
+    <!-- Date ranges -->
+    <string name="range_today">Today</string>
+    <string name="range_yesterday">Yesterday</string>
+    <string name="range_last_7">Last 7 days</string>
+    <string name="range_last_30">Last 30 days</string>
+    <string name="range_all">All history</string>
+    <string name="range_custom">Custom</string>
+    <string name="range_pick_title">Select a period</string>
+    <string name="range_pick_hint">Only days with records on this device can be selected.</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="history_available_from">Historical data available from: %1$s</string>
+    <string name="history_unavailable">Android has not returned any per-app history yet</string>
+    <string name="range_clipped">No records exist before %1$s, so the period starts there.</string>
+    <string name="range_no_records">There are no records for this period on this device. History starts %1$s.</string>
+    <string name="range_has_gaps">Some days in this period are incomplete or have no records. They are marked in the chart.</string>
+
+    <!-- Dashboard -->
+    <string name="cd_analytics">Analytics</string>
+    <string name="cd_settings">Settings and data sources</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="summary_total">Total used</string>
+    <string name="summary_downloaded">Downloaded</string>
+    <string name="summary_uploaded">Uploaded</string>
+    <string name="summary_foreground">Foreground</string>
+    <string name="summary_background">Background</string>
+    <string name="summary_mobile">Mobile</string>
+    <string name="summary_wifi">Wi-Fi</string>
+    <plurals name="summary_apps">
+        <item quantity="one">%1$d app or record used data</item>
+        <item quantity="other">%1$d apps and records used data</item>
+    </plurals>
+    <string name="summary_split_excluded">%1$s from removed apps and tethering has no app state and is not in this split.</string>
+    <string name="summary_split_unavailable">This device did not report foreground/background usage.</string>
+    <string name="chart_daily_title">Daily usage</string>
+    <string name="search_hint">Search apps</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_sort">Sort</string>
+    <string name="sort_highest">Highest usage first</string>
+    <string name="sort_lowest">Lowest usage first</string>
+    <string name="sort_name">Name A–Z</string>
+    <string name="include_idle">Include installed apps with no usage</string>
+    <string name="section_installed">Installed apps</string>
+    <string name="section_uninstalled">Uninstalled &amp; removed apps</string>
+    <string name="section_unidentified">Unidentified records</string>
+    <string name="section_count">%1$d · %2$s</string>
+    <string name="empty_search_title">No apps match “%1$s”</string>
+    <string name="empty_search_body">Try a shorter name. The search looks at app names and package names in this tab.</string>
+    <string name="empty_period_title">No usage recorded</string>
+    <string name="empty_period_body">Android recorded no traffic on this network for the selected period.</string>
+    <string name="empty_no_history_title">No history for this period</string>
+    <string name="row_fg_bg">FG %1$s · BG %2$s</string>
+    <string name="row_fg_bg_unavailable">FG/BG not recorded</string>
+    <string name="badge_system">System</string>
+    <string name="badge_shared">Shared UID</string>
+    <string name="badge_uninstalled">Uninstalled</string>
+    <string name="badge_data_kept">Package kept</string>
+    <string name="badge_recorded">Saved by NetMeter</string>
+    <string name="badge_combined">Combined record</string>
+    <string name="badge_not_identified">Not identified</string>
+    <string name="badge_sdk">SDK Runtime</string>
+    <string name="loading_title">Reading Android\'s network history</string>
+    <string name="loading_body">NetMeter reads every app\'s stored history, for both networks and both app states. This happens on your device only.</string>
+    <string name="loading_percent">%1$d%%</string>
+    <string name="error_title">Couldn\'t read network history</string>
+    <string name="action_retry">Try again</string>
+    <string name="notice_network_failed">%1$s history couldn\'t be read (%2$s). It is shown as unavailable, not as zero.</string>
+    <string name="notice_network_incomplete">%1$d of %2$d %3$s history queries failed, so %3$s figures may be incomplete.</string>
+    <string name="notice_archive_failed">NetMeter\'s saved history couldn\'t be opened (%1$s). Only Android\'s own history is shown.</string>
+
+    <!-- Values -->
+    <string name="value_unavailable">Not available</string>
+    <string name="value_none">No usage</string>
+
+    <!-- Chart -->
+    <string name="chart_no_data">No data</string>
+    <string name="chart_partial">Incomplete</string>
+    <string name="chart_legend_no_data">No records</string>
+    <string name="chart_legend_partial">Incomplete day</string>
+    <string name="chart_tap_hint">Tap a bar for details</string>
+    <string name="chart_empty">Nothing to chart for this period</string>
+    <string name="chart_tooltip_no_records">No records for this day on this device</string>
+    <string name="chart_tooltip_zero">No usage recorded</string>
+    <string name="chart_week_of">Week of %1$s</string>
+
+    <!-- Permission onboarding -->
+    <string name="onboarding_title">Let NetMeter read your data usage history</string>
+    <string name="onboarding_body">Android keeps a history of how much mobile data and Wi-Fi each app has used, including usage from before NetMeter was installed. Apps can read it only with <b>Usage access</b>, which you turn on in system Settings.</string>
+    <string name="onboarding_step_1">Tap <b>Open Usage access settings</b>.</string>
+    <string name="onboarding_step_2">Find <b>NetMeter</b> in the list and open it.</string>
+    <string name="onboarding_step_3">Turn on <b>Permit usage access</b>, then come back. NetMeter checks again automatically.</string>
+    <string name="onboarding_open_settings">Open Usage access settings</string>
+    <string name="onboarding_check_again">I\'ve turned it on</string>
+    <string name="onboarding_still_off">Usage access is still off for NetMeter.</string>
+    <string name="onboarding_revoked">Usage access was turned off, so NetMeter can no longer read network history.</string>
+    <string name="onboarding_privacy_title">What this does and doesn\'t do</string>
+    <string name="onboarding_privacy_body">NetMeter reads per-app byte counts and the list of installed apps. It has no internet permission, no account and no analytics: nothing ever leaves your device. You can turn access off at any time in the same settings screen.</string>
+    <string name="onboarding_limits">Android decides how much history it keeps, and it can differ by manufacturer. NetMeter shows exactly what Android returns and tells you where the records start.</string>
+    <string name="settings_unavailable">Your device didn\'t open the settings screen. Open Settings › Apps › Special app access › Usage access.</string>
+
+    <!-- Details -->
+    <string name="cd_back">Back</string>
+    <string name="details_period">Selected period</string>
+    <string name="details_total">Total in period</string>
+    <string name="details_mobile">Mobile data</string>
+    <string name="details_wifi">Wi-Fi</string>
+    <string name="details_downloaded">Downloaded</string>
+    <string name="details_uploaded">Uploaded</string>
+    <string name="details_foreground">Foreground</string>
+    <string name="details_background">Background</string>
+    <string name="details_history_chart">Usage history</string>
+    <string name="details_all_history">All available history</string>
+    <string name="details_all_history_body">%1$s since %2$s</string>
+    <string name="details_first_record">First record for this app: %1$s</string>
+    <string name="details_no_records_app">No records for this app on this device.</string>
+    <string name="details_package">Package</string>
+    <string name="details_packages">Packages sharing this UID</string>
+    <string name="details_uid">UID %1$d</string>
+    <string name="details_open_app_info">Open app info</string>
+    <string name="details_split_not_recorded">Android stores this record without an app state, so it can\'t be split into foreground and background.</string>
+    <string name="details_split_not_reported">This device did not report foreground and background usage separately.</string>
+    <string name="details_split_partial">Part of this usage was reported without an app state and is only in the total.</string>
+    <string name="details_explain_removed">When an app is uninstalled, Android moves its whole history into this one combined record and deletes the app\'s identity. The apps inside it can\'t be identified individually, so NetMeter shows them together instead of guessing.</string>
+    <string name="details_explain_recorded">This app is no longer installed. NetMeter saved its usage on this device while it was still installed, which is how it can still be named. For days Android still holds, after the uninstall Android itself reports the same bytes under “Removed apps”, and NetMeter counts each day from only one source.</string>
+    <string name="details_explain_retained">This app is not installed for you, but Android still keeps its package entry (for example, it was uninstalled with its data kept, or it is installed for another user).</string>
+    <string name="details_explain_shared">These packages share one Linux user ID. Android records network usage per user ID, so their usage can\'t be split between them.</string>
+    <string name="details_explain_android_os">Core Android components that run under system user IDs (below 10000). They are combined here the same way Android Settings does.</string>
+    <string name="details_explain_tethering">Traffic from other devices that used this phone\'s hotspot or USB/Bluetooth tethering.</string>
+    <string name="details_explain_unknown">No installed or retained app owns this user ID, so NetMeter can\'t name it and doesn\'t try to.</string>
+    <string name="details_explain_unknown_hint">NetMeter last saw this user ID belonging to %1$s (%2$s). That is only a hint: the usage here isn\'t counted for that app.</string>
+    <string name="details_explain_isolated">Isolated processes run with their own temporary user ID, and Android doesn\'t record which app started them.</string>
+    <string name="details_explain_sdk">Usage of the Android SDK Runtime sandbox that runs ad and analytics SDKs on behalf of this app (Android 13 and later). Android records it under a separate user ID.</string>
+    <string name="details_os_uids">User IDs in this record</string>
+    <string name="details_not_found">This record is not in the current data.</string>
+
+    <!-- Analytics -->
+    <string name="analytics_title">Analytics</string>
+    <string name="analytics_overall">Overall internet consumption</string>
+    <string name="analytics_mobile">Mobile data consumption</string>
+    <string name="analytics_wifi">Wi-Fi consumption</string>
+    <string name="analytics_daily_breakdown">Daily usage breakdown</string>
+    <string name="analytics_daily_breakdown_sub">Downloaded and uploaded, per day</string>
+    <string name="analytics_down_up">Download vs upload</string>
+    <string name="analytics_fg_bg">Foreground vs background</string>
+    <string name="analytics_mobile_wifi">Mobile vs Wi-Fi</string>
+    <string name="analytics_top_apps">Highest-consuming apps</string>
+    <string name="analytics_peak_day">Busiest day: %1$s · %2$s</string>
+    <string name="analytics_daily_average">Daily average %1$s over %2$d days with records</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Data &amp; privacy</string>
+    <string name="settings_access">Permissions</string>
+    <string name="settings_usage_access">Usage access</string>
+    <string name="settings_granted">Granted</string>
+    <string name="settings_not_granted">Not granted</string>
+    <string name="settings_manage">Manage</string>
+    <string name="settings_package_visibility">App list visibility</string>
+    <string name="settings_package_visibility_body">NetMeter can see all installed apps, which is needed to name the owner of each usage record.</string>
+    <string name="settings_coverage">History on this device</string>
+    <string name="settings_android_history">Android\'s per-app history starts</string>
+    <string name="settings_bucket">Android records it in blocks of</string>
+    <string name="settings_last_read">Last read</string>
+    <string name="settings_archive_days">Days saved by NetMeter</string>
+    <string name="settings_archive_range">%1$s – %2$s</string>
+    <string name="settings_archive_none">None yet</string>
+    <string name="settings_archive_title">Keep a private copy of history</string>
+    <string name="settings_archive_body">Android deletes older per-app history after a period it decides. With this on, NetMeter copies each finished day into its own private database on this device (once a day, and when you open the app) so it stays available, and so apps keep their names after they are uninstalled. Nothing is ever uploaded.</string>
+    <string name="settings_archive_delete">Delete saved history</string>
+    <string name="settings_archive_delete_confirm_title">Delete NetMeter\'s saved history?</string>
+    <string name="settings_archive_delete_confirm_body">Days that Android no longer keeps will disappear from NetMeter. Android\'s own history is not affected.</string>
+    <string name="settings_delete">Delete</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_body">NetMeter has no internet permission, so it cannot send anything anywhere. There are no accounts, ads, analytics or cloud sync. Saved history is excluded from backups.</string>
+    <string name="settings_how">How NetMeter reads data</string>
+    <string name="settings_how_source">Source: Android\'s NetworkStatsManager, the same records Android Settings uses for data usage. Mobile includes every SIM, including SIMs no longer inserted. Ethernet, Bluetooth and VPN networks themselves are not included.</string>
+    <string name="settings_how_days">Android stores history in fixed blocks. When a block crosses midnight, NetMeter divides it between the two days in proportion to time, exactly as Android does for its own totals. Values are shown in decimal units (1 MB = 1,000,000 bytes), as in Android Settings.</string>
+    <string name="settings_how_state">Foreground means the app was visible or running a foreground service. Everything else is background.</string>
+    <string name="settings_how_limits">Limits set by Android: individual uninstalled apps can\'t be recovered from Android\'s history (it merges them into “Removed apps”); apps in a work profile or another user aren\'t visible; how far back history goes depends on Android and the manufacturer.</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_font_license">Inter typeface © The Inter Project Authors, SIL Open Font License 1.1.</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_minutes">%1$d min</string>
+</resources>

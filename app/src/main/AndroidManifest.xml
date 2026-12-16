@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Usage Access. This is a special app-op permission: the user grants it in
+        Settings > Apps > Special app access > Usage access. Declaring it is what makes
+        NetMeter appear in that list. It lets NetworkStatsManager return per-app history for
+        apps of the current user. It cannot be granted by a runtime dialog.
+    -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!--
+        Package visibility (Android 11+). Network statistics are keyed by Linux UID; mapping a UID
+        to an app name requires seeing every installed package, including background services
+        and system components that have no launcher icon, and packages kept after an uninstall.
+        The installed-app list never leaves the device.
+    -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!--
+        NetMeter is fully offline: it deliberately does NOT declare android.permission.INTERNET.
+        WorkManager (used for the daily on-device history snapshot) merges a few normal
+        permissions; the foreground-service one is not needed and is removed here.
+    -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:node="remove" />
+
+    <application
+        android:name=".NetMeterApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NetMeter"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
