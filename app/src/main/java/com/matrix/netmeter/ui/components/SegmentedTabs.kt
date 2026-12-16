@@ -25,7 +25,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import com.matrix.netmeter.ui.theme.NetMeterTheme
 import androidx.compose.material3.MaterialTheme
 
@@ -37,7 +39,8 @@ import androidx.compose.material3.MaterialTheme
 fun GlassSegmentedTabs(
     titles: List<String>,
     selectedIndex: Int,
-    position: Float,
+    /** Indicator position in tabs (fractional while swiping); read during layout only. */
+    position: () -> Float,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -53,7 +56,10 @@ fun GlassSegmentedTabs(
         val segment = maxWidth / titles.size
         Box(
             Modifier
-                .offset(x = segment * position.coerceIn(0f, (titles.size - 1).toFloat()))
+                .offset {
+                    val p = position().coerceIn(0f, (titles.size - 1).toFloat())
+                    IntOffset((segment.toPx() * p).roundToInt(), 0)
+                }
                 .width(segment)
                 .fillMaxHeight()
                 .shadow(6.dp, shape, ambientColor = c.accent, spotColor = c.accent)

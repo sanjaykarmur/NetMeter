@@ -25,6 +25,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -82,7 +83,7 @@ fun AnalyticsScreen(viewModel: MainViewModel, onBack: () -> Unit, onOpenApp: (St
         GlassSegmentedTabs(
             titles = listOf(stringResource(R.string.tab_all), stringResource(R.string.tab_mobile), stringResource(R.string.tab_wifi)),
             selectedIndex = filterIndex,
-            position = position,
+            position = { position },
             onSelect = { filterIndex = it },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
         )
@@ -156,7 +157,7 @@ private fun AnalyticsContent(m: AnalyticsModel, earliestDay: Int?, navBottomDp: 
                 )
                 if (m.daysWithRecords > 0) {
                     Text(
-                        stringResource(R.string.analytics_daily_average, ByteFormat.format(summary.total / m.daysWithRecords), m.daysWithRecords),
+                        pluralStringResource(R.plurals.analytics_daily_average, m.daysWithRecords, ByteFormat.format(summary.total / m.daysWithRecords), m.daysWithRecords),
                         style = MaterialTheme.typography.labelMedium,
                         color = c.textSecondary,
                     )
@@ -189,14 +190,14 @@ private fun AnalyticsContent(m: AnalyticsModel, earliestDay: Int?, navBottomDp: 
             }
             item {
                 GlassCard(Modifier.fillMaxWidth()) {
-                    CardTitle(stringResource(R.string.analytics_mobile), ByteFormat.format(summary.mobile))
+                    CardTitle(stringResource(R.string.analytics_mobile), subtitle = ByteFormat.format(summary.mobile))
                     Spacer(Modifier.height(6.dp))
                     UsageBarChart(m.bins, m.binSize, chartSeries(NetworkFilter.MOBILE), height = 128.dp)
                 }
             }
             item {
                 GlassCard(Modifier.fillMaxWidth()) {
-                    CardTitle(stringResource(R.string.analytics_wifi), ByteFormat.format(summary.wifi))
+                    CardTitle(stringResource(R.string.analytics_wifi), subtitle = ByteFormat.format(summary.wifi))
                     Spacer(Modifier.height(6.dp))
                     UsageBarChart(m.bins, m.binSize, chartSeries(NetworkFilter.WIFI), height = 128.dp)
                 }
@@ -204,7 +205,7 @@ private fun AnalyticsContent(m: AnalyticsModel, earliestDay: Int?, navBottomDp: 
         }
         item {
             GlassCard(Modifier.fillMaxWidth()) {
-                CardTitle(stringResource(R.string.analytics_daily_breakdown), stringResource(R.string.analytics_daily_breakdown_sub))
+                CardTitle(stringResource(R.string.analytics_daily_breakdown), subtitle = stringResource(R.string.analytics_daily_breakdown_sub))
                 Spacer(Modifier.height(6.dp))
                 UsageBarChart(m.bins, m.binSize, downUp)
             }

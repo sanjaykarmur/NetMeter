@@ -118,7 +118,7 @@ fun AppDetailsScreen(viewModel: MainViewModel, appKey: String, onBack: () -> Uni
                     GlassSegmentedTabs(
                         titles = listOf(stringResource(R.string.tab_all), stringResource(R.string.tab_mobile), stringResource(R.string.tab_wifi)),
                         selectedIndex = chartFilterIndex,
-                        position = position,
+                        position = { position },
                         onSelect = { chartFilterIndex = it },
                     )
                     Spacer(Modifier.height(10.dp))

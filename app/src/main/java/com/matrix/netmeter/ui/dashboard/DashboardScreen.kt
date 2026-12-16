@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
@@ -96,6 +97,8 @@ fun DashboardScreen(
                     Text(stringResource(R.string.app_short_name), style = MaterialTheme.typography.headlineLarge, color = NetMeterTheme.colors.textPrimary)
                     Text(stringResource(R.string.tagline), style = MaterialTheme.typography.labelMedium, color = NetMeterTheme.colors.textSecondary)
                 }
+                GlassIconButton(Icons.Rounded.Refresh, stringResource(R.string.cd_refresh), viewModel::refresh)
+                Spacer(Modifier.width(10.dp))
                 GlassIconButton(Icons.Rounded.Insights, stringResource(R.string.cd_analytics), onOpenAnalytics)
                 Spacer(Modifier.width(10.dp))
                 GlassIconButton(Icons.Rounded.Tune, stringResource(R.string.cd_settings), onOpenSettings)
@@ -113,7 +116,7 @@ fun DashboardScreen(
             GlassSegmentedTabs(
                 titles = listOf(stringResource(R.string.tab_all), stringResource(R.string.tab_mobile), stringResource(R.string.tab_wifi)),
                 selectedIndex = pagerState.currentPage,
-                position = pagerState.currentPage + pagerState.currentPageOffsetFraction,
+                position = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
                 onSelect = { scope.launch { pagerState.animateScrollToPage(it) } },
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
             )
@@ -275,11 +278,11 @@ private fun Notices(
                     is LoadNotice.NetworkIncomplete -> stringResource(R.string.notice_network_incomplete, notice.failed, notice.total, networkName(notice.network))
                     is LoadNotice.ArchiveUnavailable -> stringResource(R.string.notice_archive_failed, notice.reason)
                 }
-                NoticeCard(text, NoticeKind.WARNING)
+                NoticeCard(text, kind = NoticeKind.WARNING)
             }
         }
         if (loadState is LoadState.Failed) {
-            NoticeCard(stringResource(R.string.error_title) + ": " + loadState.message, NoticeKind.WARNING)
+            NoticeCard(stringResource(R.string.error_title) + ": " + loadState.message, kind = NoticeKind.WARNING)
         }
         if (effective != null && earliestDay != null && requested.startDay < effective.startDay) {
             NoticeCard(stringResource(R.string.range_clipped, DayFormat.long(effective.startDay)))

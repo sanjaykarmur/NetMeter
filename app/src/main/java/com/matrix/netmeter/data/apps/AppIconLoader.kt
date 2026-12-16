@@ -7,6 +7,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import androidx.core.graphics.createBitmap
 import android.os.Build
 import android.util.LruCache
 import androidx.compose.ui.graphics.ImageBitmap
@@ -90,7 +91,7 @@ class AppIconLoader(context: Context) {
 
     private fun Drawable.toBitmap(sizePx: Int): Bitmap {
         if (this is BitmapDrawable && bitmap != null && bitmap.width == sizePx && bitmap.height == sizePx) return bitmap
-        val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(sizePx, sizePx)
         val canvas = Canvas(bitmap)
         setBounds(0, 0, sizePx, sizePx)
         draw(canvas)

@@ -44,7 +44,7 @@ class UsageCounters(val values: LongArray = LongArray(Counter.STRIDE)) {
 
     fun add(other: UsageCounters) = add(other.values, 0)
 
-    private inline fun sum(filter: NetworkFilter, states: Array<AppState>, directions: IntArray): Long {
+    private fun sum(filter: NetworkFilter, states: Array<AppState>, directions: IntArray): Long {
         var total = 0L
         for (network in filter.networks) {
             for (state in states) {

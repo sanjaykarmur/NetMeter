@@ -16,10 +16,11 @@ object ByteFormat {
     fun format(bytes: Long, locale: Locale = Locale.getDefault()): String {
         val value = bytes.coerceAtLeast(0)
         return when {
+            // Thresholds sit at x99.5 of the smaller unit so that rounding never shows "1,000 KB".
             value < 1_000L -> "${number(value.toDouble(), 0, locale)} B"
-            value < 1_000_000L -> scaled(value / 1e3, "KB", locale)
-            value < 1_000_000_000L -> scaled(value / 1e6, "MB", locale)
-            value < 1_000_000_000_000L -> scaled(value / 1e9, "GB", locale, maxDecimals = 2)
+            value < 999_500L -> scaled(value / 1e3, "KB", locale)
+            value < 999_500_000L -> scaled(value / 1e6, "MB", locale)
+            value < 999_500_000_000L -> scaled(value / 1e9, "GB", locale, maxDecimals = 2)
             else -> scaled(value / 1e12, "TB", locale, maxDecimals = 2)
         }
     }

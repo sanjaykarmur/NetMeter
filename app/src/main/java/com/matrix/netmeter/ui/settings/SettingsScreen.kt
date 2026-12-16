@@ -1,5 +1,8 @@
 package com.matrix.netmeter.ui.settings
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -60,6 +63,7 @@ fun SettingsScreen(viewModel: MainViewModel, onBack: () -> Unit) {
     val stats by viewModel.archiveStats.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var settingsFailed by remember { mutableStateOf(false) }
+    var showLicense by rememberSaveable { mutableStateOf(false) }
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     Column(Modifier.fillMaxSize()) {
@@ -89,7 +93,7 @@ fun SettingsScreen(viewModel: MainViewModel, onBack: () -> Unit) {
                     }
                     if (settingsFailed) {
                         Spacer(Modifier.height(8.dp))
-                        NoticeCard(stringResource(R.string.settings_unavailable), NoticeKind.WARNING)
+                        NoticeCard(stringResource(R.string.settings_unavailable), kind = NoticeKind.WARNING)
                     }
                     Spacer(Modifier.height(14.dp))
                     Text(stringResource(R.string.settings_package_visibility), style = MaterialTheme.typography.bodyLarge, color = c.textPrimary)
@@ -173,6 +177,9 @@ fun SettingsScreen(viewModel: MainViewModel, onBack: () -> Unit) {
                     Text(stringResource(R.string.tagline), style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
                     Spacer(Modifier.height(8.dp))
                     Text(stringResource(R.string.settings_font_license), style = MaterialTheme.typography.labelSmall, color = c.textTertiary)
+                    TextButton(onClick = { showLicense = true }, contentPadding = PaddingValues(0.dp)) {
+                        Text(stringResource(R.string.settings_view_license), color = c.accent)
+                    }
                 }
             }
         }
@@ -191,6 +198,27 @@ fun SettingsScreen(viewModel: MainViewModel, onBack: () -> Unit) {
             },
             dismissButton = {
                 TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) }
+            },
+        )
+    }
+
+    if (showLicense) {
+        val text = remember {
+            runCatching { context.assets.open("licenses/inter_ofl.txt").bufferedReader().use { it.readText() } }
+                .getOrDefault("")
+        }
+        AlertDialog(
+            onDismissRequest = { showLicense = false },
+            title = { Text("Inter — SIL Open Font License 1.1") },
+            text = {
+                Text(
+                    text,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showLicense = false }) { Text(stringResource(R.string.action_close)) }
             },
         )
     }

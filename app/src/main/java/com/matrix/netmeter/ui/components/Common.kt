@@ -70,7 +70,7 @@ fun DetailTopBar(title: String, subtitle: String?, onBack: () -> Unit, modifier:
 enum class NoticeKind { INFO, WARNING }
 
 @Composable
-fun NoticeCard(text: String, kind: NoticeKind = NoticeKind.INFO, modifier: Modifier = Modifier) {
+fun NoticeCard(text: String, modifier: Modifier = Modifier, kind: NoticeKind = NoticeKind.INFO) {
     val c = NetMeterTheme.colors
     val tint = if (kind == NoticeKind.WARNING) c.warning else c.accent
     Row(
@@ -149,7 +149,7 @@ fun EmptyState(icon: ImageVector, title: String, body: String?, modifier: Modifi
 }
 
 @Composable
-fun CardTitle(title: String, subtitle: String? = null, modifier: Modifier = Modifier, trailing: (@Composable () -> Unit)? = null) {
+fun CardTitle(title: String, modifier: Modifier = Modifier, subtitle: String? = null, trailing: (@Composable () -> Unit)? = null) {
     val c = NetMeterTheme.colors
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {

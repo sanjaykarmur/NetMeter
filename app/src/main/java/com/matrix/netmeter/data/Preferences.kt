@@ -1,6 +1,7 @@
 package com.matrix.netmeter.data
 
 import android.content.Context
+import androidx.core.content.edit
 import com.matrix.netmeter.core.NetworkFilter
 import com.matrix.netmeter.data.dataset.SortOrder
 
@@ -10,7 +11,7 @@ class Preferences(context: Context) {
 
     var archiveEnabled: Boolean
         get() = prefs.getBoolean(KEY_ARCHIVE, true)
-        set(value) = prefs.edit().putBoolean(KEY_ARCHIVE, value).apply()
+        set(value) = prefs.edit { putBoolean(KEY_ARCHIVE, value) }
 
     fun sortOrder(tab: NetworkFilter): SortOrder =
         prefs.getString(KEY_SORT + tab.name, null)
@@ -18,11 +19,11 @@ class Preferences(context: Context) {
             ?: SortOrder.HIGHEST_FIRST
 
     fun setSortOrder(tab: NetworkFilter, order: SortOrder) =
-        prefs.edit().putString(KEY_SORT + tab.name, order.name).apply()
+        prefs.edit { putString(KEY_SORT + tab.name, order.name) }
 
     var includeIdleApps: Boolean
         get() = prefs.getBoolean(KEY_IDLE, false)
-        set(value) = prefs.edit().putBoolean(KEY_IDLE, value).apply()
+        set(value) = prefs.edit { putBoolean(KEY_IDLE, value) }
 
     private companion object {
         const val KEY_ARCHIVE = "archive_enabled"

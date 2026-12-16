@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -91,7 +92,7 @@ fun PermissionScreen(
         Text(stringResource(R.string.onboarding_title), style = MaterialTheme.typography.headlineMedium, color = c.textPrimary)
         Text(html(R.string.onboarding_body), style = MaterialTheme.typography.bodyLarge, color = c.textSecondary)
 
-        if (revoked) NoticeCard(stringResource(R.string.onboarding_revoked), NoticeKind.WARNING)
+        if (revoked) NoticeCard(stringResource(R.string.onboarding_revoked), kind = NoticeKind.WARNING)
 
         GlassCard {
             listOf(R.string.onboarding_step_1, R.string.onboarding_step_2, R.string.onboarding_step_3).forEachIndexed { index, res ->
@@ -119,8 +120,8 @@ fun PermissionScreen(
         TextButton(onClick = onCheckAgain, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.onboarding_check_again), color = c.accent)
         }
-        if (stillOff) NoticeCard(stringResource(R.string.onboarding_still_off), NoticeKind.WARNING)
-        if (settingsFailed) NoticeCard(stringResource(R.string.settings_unavailable), NoticeKind.WARNING)
+        if (stillOff) NoticeCard(stringResource(R.string.onboarding_still_off), kind = NoticeKind.WARNING)
+        if (settingsFailed) NoticeCard(stringResource(R.string.settings_unavailable), kind = NoticeKind.WARNING)
 
         GlassCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -140,7 +141,7 @@ fun PermissionScreen(
 /** Reads a string resource that contains simple <b> markup, keeping the bold spans. */
 @Composable
 private fun html(res: Int): AnnotatedString {
-    val text = LocalContext.current.resources.getText(res)
+    val text = LocalResources.current.getText(res)
     if (text !is Spanned) return AnnotatedString(text.toString())
     return buildAnnotatedString {
         append(text.toString())
