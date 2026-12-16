@@ -234,7 +234,7 @@ private fun AnalyticsContent(m: AnalyticsModel, earliestDay: Int?, navBottomDp: 
                         ),
                     )
                     Spacer(Modifier.height(12.dp))
-                    UsageBarChart(m.bins, m.binSize, fgBg)
+                    UsageBarChart(m.stateBins, m.binSize, fgBg)
                     if (summary.bytesWithoutState > 0) {
                         Spacer(Modifier.height(8.dp))
                         Text(

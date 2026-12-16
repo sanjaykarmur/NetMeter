@@ -158,16 +158,22 @@ object UsageQueries {
         )
     }
 
-    /** Daily totals over all apps (or [only] one app), with each day's record status. */
+    /**
+     * Daily totals over all apps (or [only] one app), with each day's record status.
+     * With [withStateOnly], records Android keeps without an app state (removed apps,
+     * tethering) are left out, matching the foreground/background split in [summary].
+     */
     fun daily(
         dataset: UsageDataset,
         range: DayRange,
         filter: NetworkFilter,
         only: AppUsage? = null,
+        withStateOnly: Boolean = false,
     ): List<DailyPoint> {
         val perDay = Array(range.dayCount) { UsageCounters() }
         val apps = if (only != null) listOf(only) else dataset.apps
         for (app in apps) {
+            if (withStateOnly && !app.identity.stateSplitMeaningful) continue
             app.series.forEachDay(range) { day, offset ->
                 perDay[day - range.startDay].add(app.series.values, offset)
             }

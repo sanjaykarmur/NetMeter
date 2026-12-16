@@ -1,6 +1,14 @@
 package com.matrix.netmeter.ui.dashboard
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +50,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -133,6 +143,15 @@ fun DashboardScreen(
 
         HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), beyondViewportPageCount = 1) { page ->
             val filter = filters[page]
+            // Neighbouring pages stay composed for smooth swipes; keep keyboard/D-pad focus
+            // (including initial focus) out of them, or focusing their search field would
+            // scroll the pager to another tab.
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .focusProperties { onEnter = { if (page != pagerState.currentPage) cancelFocusChange() } }
+                    .focusGroup(),
+            ) {
             TabPage(
                 filter = filter,
                 content = tabs?.get(filter),
@@ -145,6 +164,7 @@ fun DashboardScreen(
                 onIncludeIdle = viewModel::setIncludeIdle,
                 onOpenApp = onOpenApp,
             )
+            }
         }
     }
 }
@@ -178,8 +198,14 @@ private fun TabPage(
         onRefresh = onRefresh,
         modifier = Modifier.fillMaxSize(),
     ) {
+        val listState = rememberLazyListState()
+        // Index of the search header below: notices, summary, chart, then search.
+        val pinned by remember { derivedStateOf { listState.firstVisibleItemIndex >= 3 } }
+        val backdropAlpha by animateFloatAsState(if (pinned) 1f else 0f, label = "searchBackdrop")
+        val backdrop = lerp(c.backgroundTop, c.backgroundBottom, 0.3f)
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
+            state = listState,
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = navBottom + 28.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -199,6 +225,34 @@ private fun TabPage(
                 }
             }
             stickyHeader(key = "search") {
+                // Once pinned, rows scroll under the bar: give it an opaque backdrop so their
+                // text never shows through the glass.
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .layout { measurable, constraints ->
+                            // Span the list's side padding too, so the backdrop reaches the screen edges.
+                            val extra = 16.dp.roundToPx()
+                            val wide = constraints.copy(
+                                minWidth = constraints.minWidth + 2 * extra,
+                                maxWidth = constraints.maxWidth + 2 * extra,
+                            )
+                            val placeable = measurable.measure(wide)
+                            layout(constraints.maxWidth, placeable.height) { placeable.place(-extra, 0) }
+                        }
+                        .drawBehind {
+                            if (backdropAlpha > 0f) {
+                                drawRect(
+                                    Brush.verticalGradient(
+                                        0f to backdrop.copy(alpha = 0f),
+                                        0.12f to backdrop.copy(alpha = backdropAlpha),
+                                        0.8f to backdrop.copy(alpha = backdropAlpha),
+                                        1f to backdrop.copy(alpha = 0f),
+                                    ),
+                                )
+                            }
+                        },
+                ) {
                 SearchSortBar(
                     query = content.query,
                     onQuery = onQuery,
@@ -206,8 +260,9 @@ private fun TabPage(
                     onSort = onSort,
                     includeIdle = includeIdle,
                     onIncludeIdle = onIncludeIdle,
-                    modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
                 )
+                }
             }
             if (content.sections.isEmpty()) {
                 item(key = "empty") {

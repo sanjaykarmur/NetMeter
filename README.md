@@ -281,23 +281,34 @@ These are set by Android or the device maker, not by NetMeter:
 
 What was verified in the development environment:
 
-- `./gradlew testDebugUnitTest`: **34 JVM unit tests, all passing.** They cover:
-  - Day binning: proportional splits, midnight-crossing buckets, conservation of bytes, the
-    active bucket, and future buckets.
-  - The collector: discovery, foreground/background/unspecified states, failure handling, and
-    SecurityException propagation.
-  - Merging live and archive data with no double counting.
-  - Coverage and partial days.
-  - Archive planning.
-  - Queries: search, sort, ranges, binning and splits.
-  - Byte formatting.
+- `./gradlew testDebugUnitTest`: **43 tests, all passing.**
+  - **35 JVM unit tests** for the data engine:
+    - Day binning: proportional splits, midnight-crossing buckets, conservation of bytes, the
+      active bucket, and future buckets.
+    - The collector: discovery, foreground/background/unspecified states, failure handling,
+      and SecurityException propagation.
+    - Merging live and archive data with no double counting.
+    - Coverage and partial days.
+    - Archive planning.
+    - Queries: search, sort, ranges, binning, splits, and the foreground/background chart
+      matching the split.
+    - Byte formatting.
+  - **8 Robolectric UI tests** (`app/src/test/.../ui/`). These run the real app (repository,
+    resolver, Room archive, every screen) against a fake `NetworkStatsGateway`. That fake
+    exists only in the tests and serves fixed buckets for a few made-up packages.
+    - They cover the dashboard, sections, search with match and no-match, the MOBILE DATA
+      tab, app details, analytics, settings, dark theme, and the access-revoked onboarding.
+    - Each test saves screenshots to `app/build/ui-screenshots/` for visual review.
+    - The first run downloads Robolectric's Android runtime from Maven Central.
 - `./gradlew lintDebug`: no errors. The remaining warnings are dependency-version notices.
-- `./gradlew assembleDebug assembleRelease`: both build. The release build is minified with R8.
+- `./gradlew assembleDebug assembleRelease`: both build. The release build is minified with R8
+  (about 4 MB).
 
 **Not done here:** the app has **not** been run on a physical device or an emulator. The
-build environment had no hardware virtualization. Everything that touches the live
-`NetworkStatsManager`, `PackageManager`, Usage Access flow and UI rendering needs the device
-test plan below before release.
+build environment had no hardware virtualization. The Robolectric tests exercise the UI and
+data flow, but not the real `NetworkStatsManager` or the system Usage Access screen, or the
+behaviour of specific OEM builds. The device test plan below still has to be carried out
+before release.
 
 ## Device test plan
 

@@ -146,4 +146,19 @@ class UsageQueriesTest {
         assertEquals(DayStatus.UNAVAILABLE, bins.first().status)
         assertEquals(today, bins.last().endDay)
     }
+
+    @Test
+    fun stateOnlyDailyTotalsMatchTheForegroundBackgroundSplit() {
+        val ds = dataset()
+        val rows = UsageQueries.rows(ds, week, NetworkFilter.ALL, includeIdle = false)
+        val summary = UsageQueries.summary(ds, rows, NetworkFilter.ALL)
+        val all = UsageQueries.daily(ds, week, NetworkFilter.ALL)
+        val stateOnly = UsageQueries.daily(ds, week, NetworkFilter.ALL, withStateOnly = true)
+
+        // Removed apps (300 B, stored without a state) count in totals but not in the split.
+        assertEquals(summary.background + 300, all.sumOf { it.counters.background(NetworkFilter.ALL) })
+        assertEquals(summary.background, stateOnly.sumOf { it.counters.background(NetworkFilter.ALL) })
+        assertEquals(summary.foreground, stateOnly.sumOf { it.counters.foreground(NetworkFilter.ALL) })
+        assertEquals(300L, summary.bytesWithoutState)
+    }
 }

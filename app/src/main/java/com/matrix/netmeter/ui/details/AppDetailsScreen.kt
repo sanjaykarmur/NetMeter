@@ -190,6 +190,7 @@ private fun Totals(dataset: UsageDataset, model: DetailsModel) {
     val c = NetMeterTheme.colors
     val counters = model.counters
     val hasPeriod = model.effective != null
+    val hasUsage = hasPeriod && counters.total(NetworkFilter.ALL) > 0
     val mobileKnown = hasPeriod && dataset.coverage.earliestDay(NetworkFilter.MOBILE) != null
     val wifiKnown = hasPeriod && dataset.coverage.earliestDay(NetworkFilter.WIFI) != null
     val split = model.split
@@ -218,16 +219,20 @@ private fun Totals(dataset: UsageDataset, model: DetailsModel) {
                 StatTile(stringResource(R.string.details_mobile), if (mobileKnown) ByteFormat.format(counters.total(NetworkFilter.MOBILE)) else null, Modifier.weight(1f), swatch = c.mobile)
                 StatTile(stringResource(R.string.details_wifi), if (wifiKnown) ByteFormat.format(counters.total(NetworkFilter.WIFI)) else null, Modifier.weight(1f), swatch = c.wifi)
             }
-            Row(horizontalArrangement = gap) {
-                StatTile(stringResource(R.string.details_downloaded), if (hasPeriod) ByteFormat.format(counters.downloaded(NetworkFilter.ALL)) else null, Modifier.weight(1f), swatch = c.download)
-                StatTile(stringResource(R.string.details_uploaded), if (hasPeriod) ByteFormat.format(counters.uploaded(NetworkFilter.ALL)) else null, Modifier.weight(1f), swatch = c.upload)
-            }
-            Row(horizontalArrangement = gap) {
-                StatTile(stringResource(R.string.details_foreground), if (splitShown) ByteFormat.format(split.foreground) else null, Modifier.weight(1f), swatch = c.foreground)
-                StatTile(stringResource(R.string.details_background), if (splitShown) ByteFormat.format(split.background) else null, Modifier.weight(1f), swatch = c.background)
+            // With usage, the split bars below carry these values (and shares); without it,
+            // tiles keep every figure visible, as "Not available" where it is.
+            if (!hasUsage) {
+                Row(horizontalArrangement = gap) {
+                    StatTile(stringResource(R.string.details_downloaded), if (hasPeriod) ByteFormat.format(counters.downloaded(NetworkFilter.ALL)) else null, Modifier.weight(1f), swatch = c.download)
+                    StatTile(stringResource(R.string.details_uploaded), if (hasPeriod) ByteFormat.format(counters.uploaded(NetworkFilter.ALL)) else null, Modifier.weight(1f), swatch = c.upload)
+                }
+                Row(horizontalArrangement = gap) {
+                    StatTile(stringResource(R.string.details_foreground), if (splitShown) ByteFormat.format(split.foreground) else null, Modifier.weight(1f), swatch = c.foreground)
+                    StatTile(stringResource(R.string.details_background), if (splitShown) ByteFormat.format(split.background) else null, Modifier.weight(1f), swatch = c.background)
+                }
             }
         }
-        if (hasPeriod && counters.total(NetworkFilter.ALL) > 0) {
+        if (hasUsage) {
             Spacer(Modifier.height(16.dp))
             SplitBar(
                 listOf(
@@ -235,7 +240,7 @@ private fun Totals(dataset: UsageDataset, model: DetailsModel) {
                     SplitPart(stringResource(R.string.details_uploaded), counters.uploaded(NetworkFilter.ALL), c.upload),
                 ),
             )
-            if (splitShown && split.foreground + split.background > 0) {
+            if (splitShown) {
                 Spacer(Modifier.height(14.dp))
                 SplitBar(
                     listOf(

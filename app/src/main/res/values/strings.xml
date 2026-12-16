@@ -65,7 +65,7 @@
     <string name="sort_lowest">Lowest usage first</string>
     <string name="sort_name">Name A–Z</string>
     <string name="include_idle">Include installed apps with no usage</string>
-    <string name="section_installed">Installed apps</string>
+    <string name="section_installed">Installed apps &amp; system</string>
     <string name="section_uninstalled">Uninstalled &amp; removed apps</string>
     <string name="section_unidentified">Unidentified records</string>
     <string name="section_count">%1$d · %2$s</string>

@@ -1,6 +1,7 @@
 package com.matrix.netmeter.data
 
 import android.content.Context
+import android.util.Log
 import com.matrix.netmeter.data.access.UsageAccess
 import com.matrix.netmeter.data.apps.AppIconLoader
 import com.matrix.netmeter.data.apps.AppResolver
@@ -12,6 +13,7 @@ import com.matrix.netmeter.data.dataset.UsageDataset
 import com.matrix.netmeter.data.stats.AndroidNetworkStatsGateway
 import com.matrix.netmeter.data.stats.LiveHistory
 import com.matrix.netmeter.data.stats.LiveHistoryCollector
+import com.matrix.netmeter.data.stats.NetworkStatsGateway
 import com.matrix.netmeter.data.stats.NetworkReadStatus
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -58,6 +60,8 @@ class UsageRepository(
     private val preferences: Preferences,
     private val iconLoader: AppIconLoader,
     private val scope: CoroutineScope,
+    /** Where live history comes from; replaced only by tests. */
+    private val gatewayFactory: (Context) -> NetworkStatsGateway = ::AndroidNetworkStatsGateway,
 ) {
     private val _state = MutableStateFlow<LoadState>(LoadState.Idle)
     val state: StateFlow<LoadState> = _state.asStateFlow()
@@ -138,10 +142,12 @@ class UsageRepository(
             _state.value = LoadState.Ready(dataset, notices)
             saveToArchive(live, resolver)
         } catch (e: SecurityException) {
+            Log.w(TAG, "Network history refused: usage access missing", e)
             _state.value = LoadState.NoAccess(revoked = true)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            Log.w(TAG, "Reading network history failed", e)
             _state.value = LoadState.Failed(e.message ?: e.javaClass.simpleName, previous)
         }
     }
@@ -170,7 +176,7 @@ class UsageRepository(
     }
 
     private suspend fun readLive(onProgress: (Float) -> Unit): LiveHistory {
-        val gateway = withContext(Dispatchers.IO) { AndroidNetworkStatsGateway(context) }
+        val gateway = withContext(Dispatchers.IO) { gatewayFactory(context) }
         var lastReported = -1f
         return LiveHistoryCollector(gateway, Dispatchers.IO).collect { progress ->
             if (progress - lastReported >= 0.02f || progress >= 1f) {
@@ -199,5 +205,6 @@ class UsageRepository(
 
     companion object {
         const val STALE_AFTER_MILLIS = 5 * 60 * 1000L
+        private const val TAG = "NetMeter"
     }
 }

@@ -83,6 +83,8 @@ class AnalyticsModel(
     val summary: UsageSummary,
     val bins: List<ChartBin>,
     val binSize: BinSize,
+    /** Daily bins without records that have no app state, for the foreground/background chart. */
+    val stateBins: List<ChartBin>,
     val topRows: List<AppRow>,
     val daysWithRecords: Int,
     val busiest: ChartBin?,
@@ -158,6 +160,7 @@ object ScreenModels {
             summary = UsageQueries.summary(dataset, rows, filter),
             bins = bins,
             binSize = binSize,
+            stateBins = UsageQueries.bin(UsageQueries.daily(dataset, requested, filter, withStateOnly = true), binSize),
             topRows = UsageQueries.topApps(rows, 8),
             daysWithRecords = points.count { it.status != DayStatus.UNAVAILABLE },
             busiest = bins.filter { it.status != DayStatus.UNAVAILABLE }
